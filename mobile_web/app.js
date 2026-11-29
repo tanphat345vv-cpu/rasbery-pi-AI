@@ -8,7 +8,7 @@ import {
   FaceLandmarker,
   FilesetResolver,
   DrawingUtils
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+} from "./vendor/mediapipe/vision_bundle.mjs";
 
 // DOM Elements
 const video = document.getElementById("webcam");
@@ -78,7 +78,7 @@ async function initMediaPipe() {
 
   try {
     const vision = await FilesetResolver.forVisionTasks(
-      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      "./vendor/mediapipe/wasm"
     );
 
     // Try local asset first, fallback to CDN if not hosted locally

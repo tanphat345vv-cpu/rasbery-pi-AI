@@ -1,3 +1,7 @@
 env/
 __pycache__/
 data/captured_events/
+mobile_web_apk/node_modules/
+mobile_web_apk/android/.gradle/
+mobile_web_apk/android/app/build/
+mobile_web_apk/android/build/

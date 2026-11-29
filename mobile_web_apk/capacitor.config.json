@@ -1,0 +1,11 @@
+{
+  "appId": "com.lhu.drivermonitor",
+  "appName": "Edge AI Driver Monitor",
+  "webDir": "../mobile_web",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
