@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Driver Drowsiness Monitor",
+    "slug": "driver-drowsiness-monitor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#121212"
+    },
+    "android": {
+      "package": "com.edgeai.drivermonitor",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#121212"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.WAKE_LOCK",
+        "android.permission.VIBRATE"
+      ],
+      "newArchEnabled": false
+    },
+    "plugins": [
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "Ứng dụng cần quyền Camera trước để nhận diện khuôn mặt tài xế trong thời gian thực."
+        }
+      ],
+      "./withFixCameraX"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ed8c66f4-53c1-4640-bbda-194f0759e6bd"
+      }
+    }
+  }
+}
