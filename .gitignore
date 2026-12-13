@@ -1,3 +1,8 @@
 env/
 __pycache__/
 data/captured_events/
+mobile_android/.gradle/
+mobile_android/build/
+mobile_android/app/build/
+mobile_android/local.properties
+mobile_android/.idea/

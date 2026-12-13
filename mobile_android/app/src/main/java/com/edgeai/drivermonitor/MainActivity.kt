@@ -2,8 +2,12 @@ package com.edgeai.drivermonitor
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Matrix
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
+import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -46,6 +50,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContentView(R.layout.activity_main)
 
         previewView = findViewById(R.id.previewView)
@@ -82,12 +87,12 @@ class MainActivity : AppCompatActivity() {
                 .setMinTrackingConfidence(0.5f)
                 .setNumFaces(1)
                 .setRunningMode(RunningMode.LIVE_STREAM)
-                .setResultListener { result, _ ->
+                .setResultListener { result, inputImage ->
                     val landmarks = result.faceLandmarks()
                     if (landmarks.isNotEmpty()) {
                         val firstFace = landmarks[0]
-                        val width = previewView.width.toFloat()
-                        val height = previewView.height.toFloat()
+                        val width = inputImage.width.toFloat()
+                        val height = inputImage.height.toFloat()
 
                         val leftEar = EarCalculator.calculateEAR(firstFace, EarCalculator.LEFT_EYE_INDICES, width, height)
                         val rightEar = EarCalculator.calculateEAR(firstFace, EarCalculator.RIGHT_EYE_INDICES, width, height)
@@ -194,12 +199,42 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun processImageProxy(imageProxy: ImageProxy) {
-        val bitmap = imageProxy.toBitmap()
-        val mpImage = BitmapImageBuilder(bitmap).build()
-        val frameTime = System.currentTimeMillis()
+        try {
+            val rawBitmap = imageProxy.toBitmap()
+            val rotationDegrees = imageProxy.imageInfo.rotationDegrees
+            val bitmap = if (rotationDegrees != 0) {
+                val matrix = Matrix().apply { postRotate(rotationDegrees.toFloat()) }
+                Bitmap.createBitmap(rawBitmap, 0, 0, rawBitmap.width, rawBitmap.height, matrix, true)
+            } else {
+                rawBitmap
+            }
+            val mpImage = BitmapImageBuilder(bitmap).build()
+            val frameTime = SystemClock.uptimeMillis()
 
-        faceLandmarker?.detectAsync(mpImage, frameTime)
-        imageProxy.close()
+            faceLandmarker?.detectAsync(mpImage, frameTime)
+        } finally {
+            imageProxy.close()
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQUEST_CODE_PERMISSIONS) {
+            if (allPermissionsGranted()) {
+                startCamera()
+            } else {
+                Toast.makeText(
+                    this,
+                    "Ứng dụng cần quyền Camera để giám sát buồn ngủ.",
+                    Toast.LENGTH_LONG
+                ).show()
+                finish()
+            }
+        }
     }
 
     private fun allPermissionsGranted() = ContextCompat.checkSelfPermission(
