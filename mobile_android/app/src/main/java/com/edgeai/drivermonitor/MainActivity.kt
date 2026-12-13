@@ -21,7 +21,8 @@ import com.google.mediapipe.framework.image.MPImage
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
-import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarkerOptions
+import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker.FaceLandmarkerOptions
+import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarkerResult
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -87,7 +88,7 @@ class MainActivity : AppCompatActivity() {
                 .setMinTrackingConfidence(0.5f)
                 .setNumFaces(1)
                 .setRunningMode(RunningMode.LIVE_STREAM)
-                .setResultListener { result, inputImage ->
+                .setResultListener { result: FaceLandmarkerResult, inputImage: MPImage ->
                     val landmarks = result.faceLandmarks()
                     if (landmarks.isNotEmpty()) {
                         val firstFace = landmarks[0]
